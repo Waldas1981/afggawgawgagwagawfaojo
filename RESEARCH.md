@@ -13,3 +13,10 @@ These sources were examined as documentation/search excerpts, not verified by ru
 | Project layout | https://github.com/FabricMC/fabric-example-mod/tree/1.20.1 | Fabric example and Gradle wrapper used as a starting point; dependency versions pinned separately. |
 
 No claim is made to have researched every technique requested. Behaviour, movement, shield interactions, healing, and terrain risks require controlled 1.20.1 gameplay tests.
+
+## 26.3 port
+
+- Fabric's [26.3 example project](https://github.com/FabricMC/fabric-example-mod/tree/26.3) specifies Java 25, Loom 1.19, Loader 0.20.1 and Fabric API 0.169.0+26.3, with unobfuscated game classes.
+- [Fabric's 26.3 custom screen guide](https://docs.fabricmc.net/develop/rendering/gui/custom-screens) documents `GuiGraphicsExtractor` and GUI-owned screen methods; [the 26.3 migration primer](https://docs.neoforged.net/primer/docs/26.3/) documents SDL scancodes.
+- [Fabric's tools guide](https://docs.fabricmc.net/develop/items/custom-tools) documents sword and axe item tags, used because old item classes no longer apply. Weapon selection is now first hotbar match, not a damage ranking.
+- 26.3 swing requires an animation argument; the adapted call and actual attack outcome still need in-game verification.

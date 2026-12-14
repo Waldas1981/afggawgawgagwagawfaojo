@@ -71,11 +71,11 @@ final class CombatController {
         if (!CombatRules.cooldownReady(p.getAttackStrengthScale(0.5f))) { action = "Waiting"; reason = "Attack cooldown"; return; }
         if (!(c.hitResult instanceof EntityHitResult hit) || hit.getEntity() != target) { action = "Aiming"; reason = "Waiting for crosshair to reach target"; return; }
         c.gameMode.attack(p, target);
-        p.swing(InteractionHand.MAIN_HAND);
+        p.swing(InteractionHand.MAIN_HAND, net.minecraft.world.item.component.SwingAnimation.DEFAULT, true);
         action = "Attack attempted"; reason = "Server determines whether the hit succeeds";
     }
     private boolean valid(LocalPlayer p, Player t) {
-        return t != null && t != p && t.isAlive() && !t.isSpectator() && !t.isCreative() && !t.isRemoved() && !p.isTeammate(t) && CombatRules.targetInRange(p.distanceToSqr(t)) && p.hasLineOfSight(t);
+        return t != null && t != p && t.isAlive() && !t.isSpectator() && !t.isCreative() && !t.isRemoved() && !p.isAlliedTo(t) && CombatRules.targetInRange(p.distanceToSqr(t)) && p.hasLineOfSight(t);
     }
     private boolean safeAhead(Minecraft c, LocalPlayer p) {
         Vec3 direction = p.getLookAngle().multiply(1, 0, 1).normalize();
