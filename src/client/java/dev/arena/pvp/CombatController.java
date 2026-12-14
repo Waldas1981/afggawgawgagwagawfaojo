@@ -58,8 +58,8 @@ final class CombatController {
         Vec3d delta = target.getEyePos().subtract(p.getEyePos());
         float yaw = (float)(Math.toDegrees(Math.atan2(delta.z, delta.x)) - 90);
         float pitch = (float)-Math.toDegrees(Math.atan2(delta.y, Math.sqrt(delta.x * delta.x + delta.z * delta.z)));
-        p.setYaw(p.getYaw() + MathHelper.clamp(MathHelper.wrapDegrees(yaw - p.getYaw()), -12f, 12f));
-        p.setPitch(p.getPitch() + MathHelper.clamp(pitch - p.getPitch(), -8f, 8f));
+        p.setYaw(p.getYaw() + CombatRules.aimStep(MathHelper.wrapDegrees(yaw - p.getYaw()), 6f));
+        p.setPitch(p.getPitch() + CombatRules.aimStep(pitch - p.getPitch(), 4f));
         double distance = p.distanceTo(target);
         if (CombatRules.shouldApproach(distance)) {
             if (Math.abs(MathHelper.wrapDegrees(yaw - p.getYaw())) < 25 && safeAhead(c, p)) {
