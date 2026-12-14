@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "autopvp",
+  "version": "${version}",
+  "name": "Auto PvP - Experimental",
+  "description": "Experimental client-side rule-based melee assistant.",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "dev.arena.pvp.AutoPvpClient"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "26.3",
+    "java": ">=25",
+    "fabric-api": ">=0.169.0+26.3"
+  }
+}
