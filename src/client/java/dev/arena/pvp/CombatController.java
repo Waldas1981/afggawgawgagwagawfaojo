@@ -44,7 +44,7 @@ final class CombatController {
         if (c.player == null || c.level == null || c.gameMode == null || c.level != world || c.player != playerIdentity || !c.player.isAlive() || c.player.isSpectator()) {
             stop(c, "Stopped: world or player changed, died, or became unavailable"); return;
         }
-        if (c.screen != null) { release(c); action = "Paused"; reason = "Screen open"; return; }
+        if (c.gui.screen() != null) { release(c); action = "Paused"; reason = "Screen open"; return; }
         LocalPlayer p = c.player;
         if (++ticks % 20 == 0) inventory = InventoryScan.read(p.getInventory(), ticks);
         if (inventory.weaponSlot >= 0 && !(InventoryScan.isWeapon(p.getInventory().getItem(inventory.weaponSlot)))) inventory = InventoryScan.read(p.getInventory(), ticks);
