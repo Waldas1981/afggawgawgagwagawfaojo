@@ -1,7 +1,7 @@
 name: Build and test
 on: [push, pull_request, workflow_dispatch]
 permissions:
-  contents: read
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -26,3 +26,18 @@ jobs:
         with:
           name: autopvp-build
           path: build/libs/*.jar
+      - name: Verify release JAR
+        if: github.event_name == 'push' && github.ref == 'refs/heads/arena/b2d8f5e8-afggawgawgagwagawfaojo' && hashFiles('.github/PUBLISH_0.2.0') != ''
+        run: |
+          test -s build/libs/autopvp-0.2.0.jar
+          unzip -l build/libs/autopvp-0.2.0.jar | grep -q 'fabric.mod.json'
+          unzip -l build/libs/autopvp-0.2.0.jar | grep -q 'dev/arena/pvp/AutoPvpClient.class'
+          sha256sum build/libs/autopvp-0.2.0.jar > build/libs/SHA256SUMS.txt
+      - name: Publish experimental 26.3 release
+        if: github.event_name == 'push' && github.ref == 'refs/heads/arena/b2d8f5e8-afggawgawgagwagawfaojo' && hashFiles('.github/PUBLISH_0.2.0') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create v0.2.0-mc26.3-experimental build/libs/autopvp-0.2.0.jar build/libs/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --prerelease --title 'Auto PvP 0.2.0 for Minecraft 26.3 (experimental)' \
+            --notes 'Experimental client-side mod for Minecraft Java 26.3, requiring Fabric Loader 0.20.1 or newer and Fabric API 0.169.0+26.3. Install both JARs in .minecraft/mods and launch the Fabric 26.3 profile. Press [ for the dashboard and backslash for emergency stop; rebind in Controls. The build and limited unit tests passed on GitHub Actions; the mod and aim smoothing have not been tested in Minecraft. The AI can target nearby players, terrain safety is incomplete, and healing, pathfinding, ranged combat, trap escape and learning are unavailable. Use only with permission in a safe test world.'

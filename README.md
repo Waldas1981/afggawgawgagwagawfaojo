@@ -4,7 +4,7 @@ A small **experimental, gameplay-untested** rule-based starting point targeting 
 
 ## Build and install
 
-Install JDK 25 and ensure your network can reach Gradle, Fabric Maven, Maven Central, and Mojang's Minecraft libraries. Run `./gradlew build` (Windows: `gradlew.bat build`). If it succeeds, the remapped distribution should be `build/libs/autopvp-0.2.0.jar`, not `*-sources.jar` or a development jar. The build runs on GitHub Actions; check the release page for a published artifact. Install Fabric Loader for 26.3, put the built jar and Fabric API for 26.3 in `.minecraft/mods`, then launch the Fabric profile. Remove incompatible versions from the mods folder. Check `.minecraft/logs/latest.log` if loading fails. Minecraft stores keybinds in `.minecraft/options.txt`; this mod has no separate configuration file or other settings yet.
+Install JDK 25 and ensure your network can reach Gradle, Fabric Maven, Maven Central, and Mojang's Minecraft libraries. Run `./gradlew build` (Windows: `gradlew.bat build`). If it succeeds, the distribution should be `build/libs/autopvp-0.2.0.jar`, not `*-sources.jar` or a development jar. The build runs on GitHub Actions; check the release page for a published artifact. Install Fabric Loader for 26.3, put the built jar and Fabric API for 26.3 in `.minecraft/mods`, then launch the Fabric profile. Remove incompatible versions from the mods folder. Check `.minecraft/logs/latest.log` if loading fails. Minecraft stores keybinds in `.minecraft/options.txt`; this mod has no separate configuration file or other settings yet.
 
 ## Controls and operation
 

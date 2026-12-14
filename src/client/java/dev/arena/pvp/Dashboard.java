@@ -28,8 +28,6 @@ final class Dashboard extends Screen {
     }
     @Override public void extractRenderState(GuiGraphicsExtractor ctx, int mouseX, int mouseY, float delta) {
         super.extractRenderState(ctx, mouseX, mouseY, delta);
-        ctx.fill(left, top, left + panelWidth, top + 220, 0xEE101927);
-        ctx.fill(left, top, left + panelWidth, top + 2, 0xFF5BE1BE);
         ctx.text(font, "AUTO PVP  /  EXPERIMENTAL", left + 10, top + 12, 0xFF72E5C4);
         line(ctx, "STATUS", ai.active ? "ACTIVE (paused in menu)" : "STOPPED", 32);
         line(ctx, "ACTION", ai.action, 46);
